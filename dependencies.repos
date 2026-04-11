@@ -1,0 +1,77 @@
+repositories:
+  control_msgs:
+    type: git
+    url: https://github.com/ros-controls/control_msgs.git
+    version: 2e31e46d714819e669e2c3645802df9a9ebd1b43
+  depthai:
+    type: git
+    url: https://github.com/luxonis/depthai.git
+    version: cef618ceb7fb0a09034acdd6689eb2d8f7b41746
+  depthai-core:
+    type: git
+    url: https://github.com/luxonis/depthai-core.git
+    version: 12158a5166e0162ee94ae7a86aaac48eafd2a15f
+  depthai-ros:
+    type: git
+    url: https://github.com/luxonis/depthai-ros.git
+    version: 887248d72cc6b9515793f828645346408b9cad47
+  easy_handeye2:
+    type: git
+    url: https://github.com/marcoesposito1988/easy_handeye2.git
+    version: b42cae604b5c01dbd650fcdac40dbf334cb098f4
+  luxonis/depthai-ros:
+    type: git
+    url: https://github.com/luxonis/depthai-ros.git
+    version: 9d94c1547401e909415c0a55d164724487517d96
+  moveit2_calibration:
+    type: git
+    url: https://github.com/AndrejOrsula/moveit2_calibration.git
+    version: 0263c8c8aa8f1b548bf152969900d74b3fbf9a75
+  picknik_controllers:
+    type: git
+    url: https://github.com/picknikrobotics/picknik_controllers.git
+    version: 22485ea60e1b530090779d18843e8c7c9c9841f6
+  pymoveit2:
+    type: git
+    url: https://github.com/AndrejOrsula/pymoveit2.git
+    version: 900c137499ec70d5a5cb216e24d88e91c7a508fc
+  realtime_tools:
+    type: git
+    url: https://github.com/ros-controls/realtime_tools.git
+    version: f6d931791da19bcf2e4ccd9262de0453395ca525
+  ros2-aruco-pose-estimation:
+    type: git
+    url: https://github.com/akhiljoshi7060/ros2-aruco-pose-estimation.git
+    version: 4eec13214b8aac1d0c12ae7360557449c0230d00
+  ros2_aruco:
+    type: git
+    url: https://github.com/JMU-ROBOTICS-VIVA/ros2_aruco.git
+    version: 91813cb3d9f899789d03811943c72d30fa7a8774
+  ros2_control:
+    type: git
+    url: https://github.com/ros-controls/ros2_control.git
+    version: ce52cc99abef9fa22072d79ac7335b6dab403629
+  ros2_controllers:
+    type: git
+    url: https://github.com/ros-controls/ros2_controllers.git
+    version: 02c4f85e484f84361a495e48df1757dbf260d23e
+  ros2_kortex:
+    type: git
+    url: https://github.com/Kinovarobotics/ros2_kortex.git
+    version: 116d87ae595c791ba7ae32201b88693a3ba02324
+  ros2_kortex_vision:
+    type: git
+    url: https://github.com/Kinovarobotics/ros2_kortex_vision.git
+    version: d1d0213beb8b85c0cfe9c1a44bc30759671737b2
+  ros2_robotiq_gripper:
+    type: git
+    url: https://github.com/aalmrad/ros2_robotiq_gripper.git
+    version: e58bcda6a73bfc7570ffcc4f53067284e6fa3cab
+  serial:
+    type: git
+    url: https://github.com/tylerjw/serial.git
+    version: d8d160678aa0b31cdf467c052b954fa287cc6cdf
+  yolo_ros:
+    type: git
+    url: https://github.com/mgonzs13/yolo_ros.git
+    version: dce394175d3a2954097f994547efd08bd71479e7

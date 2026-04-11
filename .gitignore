@@ -1,0 +1,45 @@
+# ROS 2 build artifacts
+build/
+install/
+log/
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore local YOLO weights since they are large files
+*.pt
+
+# Documentations & graphics
+*.pdf
+*.gv
+*.gv.pdf
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Exclude third-party sub-repositories (tracked by dependencies.repos)
+src/control_msgs/
+src/depthai-core/
+src/depthai/
+src/depthai-ros/
+src/easy_handeye2/
+src/luxonis/depthai-ros/
+src/moveit2_calibration/
+src/picknik_controllers/
+src/pymoveit2/
+src/realtime_tools/
+src/ros2_aruco/
+src/ros2-aruco-pose-estimation/
+src/ros2_control/
+src/ros2_controllers/
+src/ros2_kortex/
+src/ros2_kortex_vision/
+src/ros2_robotiq_gripper/
+src/serial/
+src/yolo_ros/
