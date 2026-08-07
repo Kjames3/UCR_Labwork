@@ -19,9 +19,12 @@ RGB_W, RGB_H = 1280, 720
 DEPTH_W, DEPTH_H = 640, 360
 
 # Fallback intrinsics, used only if the on-device EEPROM cannot be read.
-# Deliberately derived from a nominal 69 deg horizontal FOV rather than being
-# a magic number: fx = (w/2) / tan(hfov/2).
-_FALLBACK_HFOV_DEG = 69.0
+# Derived from the nominal horizontal FOV rather than being a magic number:
+#   fx = (w/2) / tan(hfov/2)
+# This is the *Pro Wide* module (IMX378 behind the wide lens, ~95 deg HFOV) --
+# do not substitute the ~69 deg figure quoted for the standard OAK-D, it is a
+# different lens and would put fx out by ~60%.
+_FALLBACK_HFOV_DEG = 95.0
 
 
 class OakCameraNode(Node):
