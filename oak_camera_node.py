@@ -67,29 +67,32 @@ class OakCameraNode(Node):
         pipeline = dai.Pipeline()
 
         # Color camera
-        cam = pipeline.createColorCamera()
+        cam = pipeline.create(dai.node.ColorCamera)
         cam.setBoardSocket(dai.CameraBoardSocket.RGB)
         cam.setResolution(dai.ColorCameraProperties.SensorResolution.THE_1080_P)
         cam.setIspScale(2, 3)  # outputs 1280x720
+        cam.setFps(10)
 
         # Mono cameras for stereo depth
-        left  = pipeline.createMonoCamera()
-        right = pipeline.createMonoCamera()
+        left  = pipeline.create(dai.node.MonoCamera)
+        right = pipeline.create(dai.node.MonoCamera)
         left.setBoardSocket(dai.CameraBoardSocket.LEFT)
         right.setBoardSocket(dai.CameraBoardSocket.RIGHT)
         left.setResolution(dai.MonoCameraProperties.SensorResolution.THE_400_P)
         right.setResolution(dai.MonoCameraProperties.SensorResolution.THE_400_P)
+        left.setFps(10)
+        right.setFps(10)
 
         # Stereo depth
-        stereo = pipeline.createStereoDepth()
+        stereo = pipeline.create(dai.node.StereoDepth)
         stereo.setDepthAlign(dai.CameraBoardSocket.RGB)
         stereo.setOutputSize(640, 400)
         left.out.link(stereo.left)
         right.out.link(stereo.right)
 
         # Output streams
-        rgb_out   = pipeline.createXLinkOut()
-        depth_out = pipeline.createXLinkOut()
+        rgb_out   = pipeline.create(dai.node.XLinkOut)
+        depth_out = pipeline.create(dai.node.XLinkOut)
         rgb_out.setStreamName("rgb")
         depth_out.setStreamName("depth")
         cam.isp.link(rgb_out.input)
