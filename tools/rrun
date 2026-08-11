@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# rrun -- run a command inside the correct REAL-1 ROS environment.
+#
+# Exists because an audit of 22 Claude Code sessions found 88 ad-hoc
+# "source /opt/ros/humble/setup.bash; source install/setup.bash" preambles and
+# 50 ad-hoc RMW/ROS_DOMAIN_ID exports -- 112 distinct command strings out of 164
+# remote calls, i.e. almost nothing was reused. This centralises that setup so a
+# forgotten `source` stops being a failure mode.
+#
+# REAL-1 has TWO workspaces and they are NOT interchangeable:
+#   ~/workspace/ros2_kortex_ws   source tree, NO install/ -- impedance.py lives here
+#   ~/ros2_kortex_ws             built colcon workspace   -- insertion.py, ROS launch
+#
+# Usage:
+#   rrun <cmd>...              # built workspace sourced (default)
+#   rrun -s|--source <cmd>...  # source tree as cwd, built ws still sourced for imports
+#   rrun -v|--venv <cmd>...    # kortex_impedance venv python, built ws sourced
+#   rrun --domain N <cmd>...   # override ROS_DOMAIN_ID (default 42; cameras use 0)
+#   rrun --env                 # print the resolved environment and exit
+#
+# Examples:
+#   rrun ros2 topic list
+#   rrun --domain 0 ros2 topic list                 # cameras publish on domain 0
+#   rrun -v impedance.py --help                     # venv python, source tree cwd
+#   rrun -s python3 -m py_compile control_barrier.py
+
+set -euo pipefail
+
+SRC_WS="$HOME/workspace/ros2_kortex_ws"
+BUILT_WS="$HOME/ros2_kortex_ws"
+SCRIPTS_REL="src/Kinova_surgical_arm_UCR/surgical_arm_bringup/scripts"
+VENV_PY="$HOME/.venvs/kortex_impedance/bin/python"
+
+mode="built"
+domain="${ROS_DOMAIN_ID:-42}"
+print_env=0
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -s|--source) mode="source"; shift ;;
+    -v|--venv)   mode="venv";   shift ;;
+    --domain)    domain="${2:?--domain needs a value}"; shift 2 ;;
+    --env)       print_env=1; shift ;;
+    --) shift; break ;;
+    *) break ;;
+  esac
+done
+
+# ROS environment. The built workspace is always sourced -- the venv python needs
+# it on PYTHONPATH to find urdf_parser_py, and it is where ros2 launch resolves
+# surgical_arm_bringup from.
+#
+# `set -u` must be OFF while sourcing: ROS's setup.bash references
+# AMENT_TRACE_SETUP_FILES and friends unguarded, and aborts under nounset.
+set +u
+# shellcheck disable=SC1091
+source /opt/ros/humble/setup.bash
+if [ -f "$BUILT_WS/install/setup.bash" ]; then
+  # shellcheck disable=SC1091
+  source "$BUILT_WS/install/setup.bash"
+else
+  echo "rrun: warning: $BUILT_WS/install/setup.bash missing (workspace not built?)" >&2
+fi
+set -u
+
+export RMW_IMPLEMENTATION="${RMW_IMPLEMENTATION:-rmw_cyclonedds_cpp}"
+export ROS_DOMAIN_ID="$domain"
+
+case "$mode" in
+  source) cd "$SRC_WS/$SCRIPTS_REL" ;;
+  venv)   cd "$SRC_WS/$SCRIPTS_REL" ;;
+  built)  cd "$BUILT_WS" ;;
+esac
+
+if [ "$print_env" -eq 1 ]; then
+  echo "mode            = $mode"
+  echo "cwd             = $PWD"
+  echo "ROS_DISTRO      = ${ROS_DISTRO:-unset}"
+  echo "ROS_DOMAIN_ID   = $ROS_DOMAIN_ID"
+  echo "RMW             = $RMW_IMPLEMENTATION"
+  echo "built ws        = $BUILT_WS"
+  echo "source ws       = $SRC_WS"
+  echo "venv python     = $VENV_PY"
+  exit 0
+fi
+
+[ $# -gt 0 ] || { echo "rrun: no command given (try: rrun --env)" >&2; exit 64; }
+
+if [ "$mode" = "venv" ]; then
+  [ -x "$VENV_PY" ] || { echo "rrun: venv python not found at $VENV_PY" >&2; exit 70; }
+  exec "$VENV_PY" "$@"
+fi
+exec "$@"
